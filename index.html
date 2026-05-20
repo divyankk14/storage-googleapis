@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title></title>
+  <style>
+    * { margin: 0; padding: 0; }
+    body { background: #ffffff; display: flex; justify-content: center; align-items: center; height: 100vh; }
+    img { max-width: 100%; max-height: 100vh; }
+    #err { color: white; font-family: sans-serif; }
+  </style>
+</head>
+<body>
+  <img id="img" style="display:none" />
+  <p id="err"></p>
+
+  <script>
+    const SUPABASE_URL = "https://yvsinrggwqquecoexezh.supabase.co";
+    const BUCKET = "certi"; // your bucket name
+
+    const parts = window.location.pathname.split("/");
+    const imageName = parts[parts.length - 1];
+
+    if (imageName) {
+      const src = `${SUPABASE_URL}/storage/v1/object/public/${BUCKET}/${imageName}`;
+      const img = document.getElementById("img");
+      img.src = src;
+      img.style.display = "block";
+      img.onerror = () => {
+        document.getElementById("err").textContent = "Image not found: " + imageName;
+        img.style.display = "none";
+      };
+    } else {
+      document.getElementById("err").textContent = "No image specified.";
+    }
+  </script>
+</body>
+</html>
